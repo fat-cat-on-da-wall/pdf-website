@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Compressor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PDF Compressor</h1>
+            <p>Upload your PDF file and get it compressed instantly</p>
+            <div class="user-info">
+                <span id="username-display" style="display: none;"></span>
+                <a id="auth-links" href="/auth">Sign In</a>
+                <a id="logout-link" href="#" onclick="logout()" style="display: none; margin-left: 10px;">Logout</a>
+            </div>
+        </header>
+        
+        <main>
+            <div class="upload-section">
+                <!-- Tab Navigation -->
+                <div class="tab-navigation">
+                    <button class="tab-btn active" data-tab="compress">Compress</button>
+                    <button class="tab-btn" data-tab="split">Split</button>
+                    <button class="tab-btn" data-tab="join">Join</button>
+                </div>
+                
+                <!-- Compress Tab -->
+                <div class="tab-content active" id="compress-tab">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="upload-icon">📁</i>
+                            <p>Drag & drop your PDF here</p>
+                            <p>or</p>
+                            <button class="browse-btn" id="browseBtn">Browse Files</button>
+                            <input type="file" id="fileInput" accept=".pdf" hidden>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Split Tab -->
+                <div class="tab-content" id="split-tab">
+                    <div class="upload-area" id="splitUploadArea">
+                        <div class="upload-content">
+                            <i class="upload-icon">✂️</i>
+                            <p>Drag & drop PDF to split</p>
+                            <p>or</p>
+                            <button class="browse-btn" id="splitBrowseBtn">Browse Files</button>
+                            <input type="file" id="splitFileInput" accept=".pdf" hidden>
+                        </div>
+                    </div>
+                    <div class="split-options" id="splitOptions" style="display: none;">
+                        <h3>Split Options:</h3>
+                        <div class="option-group">
+                            <label>Split by:
+                                <select id="splitMethod">
+                                    <option value="pages">Specific Pages</option>
+                                    <option value="range">Page Range</option>
+                                </select>
+                            </label>
+                            <div id="pageInput">
+                                <label>Page numbers (comma separated): <input type="text" id="pageNumbers" placeholder="1,3,5"></label>
+                            </div>
+                            <div id="rangeInput" style="display: none;">
+                                <label>Start page: <input type="number" id="startPage" min="1"></label>
+                                <label>End page: <input type="number" id="endPage"></label>
+                            </div>
+                        </div>
+                        <button class="compress-btn" id="splitBtn">Split PDF</button>
+                    </div>
+                </div>
+                
+                <!-- Join Tab -->
+                <div class="tab-content" id="join-tab">
+                    <div class="upload-area" id="joinUploadArea">
+                        <div class="upload-content">
+                            <i class="upload-icon">🔗</i>
+                            <p>Drag & drop PDFs to join</p>
+                            <p>or</p>
+                            <button class="browse-btn" id="joinBrowseBtn">Select Files</button>
+                            <input type="file" id="joinFileInput" accept=".pdf" multiple hidden>
+                        </div>
+                    </div>
+                    <div class="join-options" id="joinOptions" style="display: none;">
+                        <h3>Join Options:</h3>
+                        <p>Selected files: <span id="joinFileCount">0</span></p>
+                        <button class="compress-btn" id="joinBtn">Join PDFs</button>
+                    </div>
+                </div>
+                
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <h3>File Details:</h3>
+                    <p id="fileName"></p>
+                    <p id="fileSize"></p>
+                </div>
+                
+                <div class="compression-options" id="compressionOptions" style="display: none;">
+                    <h3>Compression Options:</h3>
+                    <div class="option-group">
+                        <label>
+                            <input type="radio" name="compression" value="low" checked> Low Compression (Faster, less size reduction)
+                        </label>
+                        <label>
+                            <input type="radio" name="compression" value="medium"> Medium Compression
+                        </label>
+                        <label>
+                            <input type="radio" name="compression" value="high"> High Compression (Slower, more size reduction)
+                        </label>
+                    </div>
+                    
+                    <button class="compress-btn" id="compressBtn">Compress PDF</button>
+                </div>
+                
+                <div class="progress-section" id="progressSection" style="display: none;">
+                    <h3>Compression Progress:</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">0%</p>
+                </div>
+                
+                <div class="result-section" id="resultSection" style="display: none;">
+                    <h3>Compression Complete!</h3>
+                    <p>Original Size: <span id="originalSize"></span></p>
+                    <p>Compressed Size: <span id="compressedSize"></span></p>
+                    <p>Reduction: <span id="reduction"></span></p>
+                    <a href="#" id="downloadLink" class="download-btn">Download Compressed PDF</a>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>PDF Compressor &copy; 2025 | Made by Ethan Samuel</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
